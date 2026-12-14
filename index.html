@@ -136,7 +136,7 @@
           <div class="grade-videos-etapa-2">
             <button type="button" class="video-thumb-card" data-video="imagens/clone.mp4" data-titulo="1. ;clone" aria-label="Reproduzir vídeo ;clone">
               <span class="etiqueta-video-real">1. ;clone</span>
-              <video src="imagens/clone.mp4#t=0.1" muted preload="metadata" playsinline></video>
+              <video src="imagens/clone.mp4" muted preload="auto" playsinline></video>
               <span class="play-minimal-brilhante" aria-hidden="true">
                 <svg viewBox="0 0 28 28" width="38" height="38" fill="none">
                   <path d="M8.5 5.8C8.5 4.4 10.05 3.55 11.24 4.3L22.34 11.3C23.45 12 23.45 13.62 22.34 14.32L11.24 21.32C10.05 22.07 8.5 21.22 8.5 19.82V5.8Z" fill="currentColor" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/>
@@ -146,7 +146,7 @@
 
             <button type="button" class="video-thumb-card" data-video="imagens/escudo.mp4" data-titulo="2. Escudo Divisonal" aria-label="Reproduzir vídeo Escudo Divisonal">
               <span class="etiqueta-video-real">2. Escudo Divisonal</span>
-              <video src="imagens/escudo.mp4#t=0.1" muted preload="metadata" playsinline></video>
+              <video src="imagens/escudo.mp4" muted preload="auto" playsinline></video>
               <span class="play-minimal-brilhante" aria-hidden="true">
                 <svg viewBox="0 0 28 28" width="38" height="38" fill="none">
                   <path d="M8.5 5.8C8.5 4.4 10.05 3.55 11.24 4.3L22.34 11.3C23.45 12 23.45 13.62 22.34 14.32L11.24 21.32C10.05 22.07 8.5 21.22 8.5 19.82V5.8Z" fill="currentColor" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/>
@@ -479,7 +479,7 @@
         <div class="bloco-video-etapa luz-cursor-box" data-spotlight>
           <button type="button" class="video-thumb-card" data-video="imagens/batismo.mp4" data-titulo="O Batismo" aria-label="Reproduzir vídeo O Batismo">
             <span class="etiqueta-video-real">Vídeo — O Batismo</span>
-            <video src="imagens/batismo.mp4#t=0.1" muted preload="metadata" playsinline></video>
+            <video src="imagens/batismo.mp4" muted preload="auto" playsinline></video>
             <span class="play-minimal-brilhante" aria-hidden="true">
               <svg viewBox="0 0 28 28" width="38" height="38" fill="none">
                 <path d="M8.5 5.8C8.5 4.4 10.05 3.55 11.24 4.3L22.34 11.3C23.45 12 23.45 13.62 22.34 14.32L11.24 21.32C10.05 22.07 8.5 21.22 8.5 19.82V5.8Z" fill="currentColor" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/>
@@ -581,6 +581,20 @@
   </footer>
 
   <script>
+    // Garante carregamento de vídeos e tenta recarregar uma vez caso falhe no domínio
+    document.querySelectorAll(".video-thumb-card video").forEach((vid) => {
+      vid.load();
+      vid.addEventListener("error", () => {
+        if (vid.dataset.retried === "1") return;
+        vid.dataset.retried = "1";
+        const baseSrc = vid.getAttribute("src") || "";
+        if (baseSrc) {
+          vid.src = `${baseSrc}?v=${Date.now()}`;
+          vid.load();
+        }
+      });
+    });
+
     // Luz orgânica que acompanha suavemente o cursor dentro dos quadrantes de comando e vídeo
     document.querySelectorAll("[data-spotlight]").forEach((box) => {
       let targetX = box.clientWidth / 2;
